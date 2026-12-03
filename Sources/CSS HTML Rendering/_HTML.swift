@@ -1,13 +1,6 @@
 public import CSS_Standard
 public import HTML_Rendering_Core
 
-extension HTML.AtRule.Media {
-
-    public init(_ media: W3C_CSS_MediaQueries.Media) {
-        self = .init(rawValue: media.rawValue)
-    }
-}
-
 extension HTML.View {
 
     @discardableResult

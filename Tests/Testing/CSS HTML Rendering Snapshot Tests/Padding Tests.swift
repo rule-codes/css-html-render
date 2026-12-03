@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.padding(.px(16))
                 }
             }
@@ -19,7 +19,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.padding(.rem(1))
                 }
             }
@@ -30,7 +30,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.paddingTop(.px(8))
                 }
             }
@@ -41,7 +41,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.paddingBottom(.px(8))
                 }
             }
@@ -52,7 +52,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.paddingLeft(.px(8))
                 }
             }
@@ -63,7 +63,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.paddingRight(.px(8))
                 }
             }

@@ -14,7 +14,7 @@ extension `Unit Tests` {
         func `css accessor wraps base view in HTML.CSS`() {
             let element = tag("div")
             let wrapped = element.css
-            #expect(type(of: wrapped) == HTML.CSS<HTML.Tag.Element<HTML.Empty>>.self)
+            #expect(type(of: wrapped) == WHATWG.HTML.CSS<WHATWG.HTML.Tag.Element<WHATWG.HTML.Empty>>.self)
         }
 
         @Test
@@ -32,7 +32,7 @@ extension `Unit Tests` {
         @Test
         func `backgroundColor renders background-color declaration`() throws {
             let html = try String(
-                HTML.Document { tag("div").css.backgroundColor(.color(.named(.red))) }
+                WHATWG.HTML.Document { tag("div").css.backgroundColor(.color(.named(.red))) }
             )
             #expect(html.contains("background-color"))
             #expect(html.contains("red"))
@@ -41,7 +41,7 @@ extension `Unit Tests` {
         @Test
         func `color renders color declaration`() throws {
             let html = try String(
-                HTML.Document { tag("div").css.color(.named(.blue)) }
+                WHATWG.HTML.Document { tag("div").css.color(.named(.blue)) }
             )
             #expect(html.contains("color"))
             #expect(html.contains("blue"))
@@ -50,7 +50,7 @@ extension `Unit Tests` {
         @Test
         func `display renders display declaration`() throws {
             let html = try String(
-                HTML.Document { tag("div").css.display(.flex) }
+                WHATWG.HTML.Document { tag("div").css.display(.flex) }
             )
             #expect(html.contains("display"))
             #expect(html.contains("flex"))
@@ -59,7 +59,7 @@ extension `Unit Tests` {
         @Test
         func `position renders position declaration`() throws {
             let html = try String(
-                HTML.Document { tag("div").css.position(.relative) }
+                WHATWG.HTML.Document { tag("div").css.position(.relative) }
             )
             #expect(html.contains("position"))
             #expect(html.contains("relative"))
@@ -68,7 +68,7 @@ extension `Unit Tests` {
         @Test
         func `width renders width declaration`() throws {
             let html = try String(
-                HTML.Document { tag("div").css.width(.px(100)) }
+                WHATWG.HTML.Document { tag("div").css.width(.px(100)) }
             )
             #expect(html.contains("width"))
             #expect(html.contains("100px"))
@@ -77,7 +77,7 @@ extension `Unit Tests` {
         @Test
         func `padding renders padding declaration`() throws {
             let html = try String(
-                HTML.Document { tag("div").css.padding(.px(16)) }
+                WHATWG.HTML.Document { tag("div").css.padding(.px(16)) }
             )
             #expect(html.contains("padding"))
             #expect(html.contains("16px"))
@@ -86,7 +86,7 @@ extension `Unit Tests` {
         @Test
         func `margin renders margin declaration`() throws {
             let html = try String(
-                HTML.Document { tag("div").css.margin(.px(8)) }
+                WHATWG.HTML.Document { tag("div").css.margin(.px(8)) }
             )
             #expect(html.contains("margin"))
             #expect(html.contains("8px"))
@@ -98,7 +98,7 @@ extension `Unit Tests` {
         @Test
         func `chaining two properties preserves both`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css
                         .backgroundColor(.color(.named(.red)))
                         .color(.named(.white))
@@ -111,7 +111,7 @@ extension `Unit Tests` {
         @Test
         func `chaining five properties renders all`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css
                         .display(.flex)
                         .flexDirection(.column)
@@ -133,7 +133,7 @@ extension `Unit Tests` {
                 .backgroundColor(.color(.named(.red)))
                 .color(.named(.white))
 
-            let html = try String(HTML.Document { styled })
+            let html = try String(WHATWG.HTML.Document { styled })
             #expect(!html.isEmpty)
         }
     }
@@ -143,7 +143,7 @@ extension `Unit Tests` {
         @Test
         func `inlineStyle with string property and value renders correctly`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css
                         .inlineStyle("custom-property", "custom-value")
                 }
@@ -155,7 +155,7 @@ extension `Unit Tests` {
         @Test
         func `inlineStyle with nil value produces no declaration`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css
                         .inlineStyle("custom-property", nil)
                 }
@@ -169,7 +169,7 @@ extension `Unit Tests` {
         @Test
         func `HTML.CSS body returns base`() {
             let element = tag("div")
-            let css = HTML.CSS(base: element)
+            let css = WHATWG.HTML.CSS(base: element)
             #expect(type(of: css.body) == type(of: element))
         }
 
@@ -192,7 +192,7 @@ extension `CSSHTMLRendering Tests` {
         @Test
         func `deeply chained properties compile and render`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css
                         .display(.flex)
                         .flexDirection(.row)
@@ -214,7 +214,7 @@ extension `CSSHTMLRendering Tests` {
         @Test
         func `css on content-bearing element preserves content`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") { tag("span") }.css
                         .backgroundColor(.color(.named(.red)))
                 }
@@ -249,7 +249,7 @@ struct `Integration Tests` {
     @Test
     func `styled element renders as complete HTML document`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css
                     .backgroundColor(.color(.named(.red)))
             }
@@ -265,7 +265,7 @@ struct `Integration Tests` {
     @Test
     func `multiple styled elements in same document`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css.backgroundColor(.color(.named(.red)))
                 tag("span").css.color(.named(.blue))
             }
@@ -279,7 +279,7 @@ struct `Integration Tests` {
     @Test
     func `flexbox layout pattern renders correctly`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css
                     .display(.flex)
                     .flexDirection(.column)
@@ -296,7 +296,7 @@ struct `Integration Tests` {
     @Test
     func `box model properties render correctly`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css
                     .width(.px(200))
                     .height(.px(100))
@@ -313,7 +313,7 @@ struct `Integration Tests` {
     @Test
     func `typography properties render correctly`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("p").css
                     .fontSize(.rem(1.5))
                     .fontWeight(.bold)
@@ -328,7 +328,7 @@ struct `Integration Tests` {
     @Test
     func `context modifier dark mode renders media query`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css.dark { $0.backgroundColor(.color(.named(.black))) }
             }
         )
@@ -340,7 +340,7 @@ struct `Integration Tests` {
     @Test
     func `context modifier hover renders pseudo-class`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css.hover { $0.color(.named(.red)) }
             }
         )
@@ -351,7 +351,7 @@ struct `Integration Tests` {
     @Test
     func `context modifier print renders media query`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css.print { $0.backgroundColor(.color(.named(.white))) }
             }
         )
@@ -362,7 +362,7 @@ struct `Integration Tests` {
     @Test
     func `context modifier selector renders custom selector`() throws {
         let html = try String(
-            HTML.Document {
+            WHATWG.HTML.Document {
                 tag("div").css.selector("my-component") { $0.color(.named(.red)) }
             }
         )
@@ -378,7 +378,7 @@ struct `Performance Tests` {
     func `single property rendering completes in reasonable time`() throws {
         for _ in 0..<100 {
             _ = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css.backgroundColor(.color(.named(.red)))
                 }
             )
@@ -389,7 +389,7 @@ struct `Performance Tests` {
     func `chained property rendering completes in reasonable time`() throws {
         for _ in 0..<100 {
             _ = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css
                         .display(.flex)
                         .backgroundColor(.color(.named(.white)))

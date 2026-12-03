@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .width(.px(200))
                         .height(.px(100))
@@ -23,7 +23,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .display(.flex)
                         .flexDirection(.column)
@@ -38,7 +38,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .fontSize(.rem(1.5))
                         .fontWeight(.bold)
@@ -53,7 +53,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .backgroundColor(.color(.named(.white)))
                         .color(.named(.black))

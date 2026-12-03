@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.color(.named(.red)))
                 }
             }
@@ -19,7 +19,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.color(.hex("FF0000")))
                 }
             }
@@ -30,7 +30,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.color(.rgb(255, 0, 0)))
                 }
             }
@@ -41,7 +41,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.transparent)
                 }
             }
@@ -52,7 +52,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(BackgroundColor.inherit)
                 }
             }

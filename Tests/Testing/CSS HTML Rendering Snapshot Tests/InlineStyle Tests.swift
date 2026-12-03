@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .inlineStyle("grid-template-columns", "1fr 1fr 1fr")
                 }
@@ -20,7 +20,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .inlineStyle("custom-property", nil)
                 }
@@ -32,7 +32,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .display(.flex)
                         .inlineStyle("gap", "16px")

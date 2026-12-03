@@ -9,7 +9,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.dark { $0.backgroundColor(.color(.named(.black))) }
                 }
             }
@@ -20,7 +20,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.backgroundColor(.color(.named(.blue))) }
                 }
             }
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.display(Display.none) }
                 }
             }
@@ -42,7 +42,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.color(.named(.red)) }
                 }
             }
@@ -53,7 +53,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .backgroundColor(.color(.named(.white)))
                         .dark { $0.backgroundColor(.color(.named(.black))) }
@@ -66,7 +66,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .color(.named(.blue))
                         .hover { $0.color(.named(.red)) }

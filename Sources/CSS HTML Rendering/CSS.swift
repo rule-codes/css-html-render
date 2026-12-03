@@ -1,8 +1,8 @@
-public import CSS_Standard
+public import W3C_CSS
 public import HTML_Rendering_Core
 
-extension HTML {
-    public struct CSS<Base: HTML.View>: HTML.View {
+extension WHATWG.HTML {
+    public struct CSS<Base: WHATWG.HTML.View>: WHATWG.HTML.View {
         public let base: Base
 
         @inlinable
@@ -74,30 +74,30 @@ public enum CSS {
         }
 
         @inlinable
-        public static func buildFinalResult<Content: HTML.View>(
+        public static func buildFinalResult<Content: WHATWG.HTML.View>(
             _ component: Content
-        ) -> HTML.CSS<Content> {
-            HTML.CSS<Content>(base: component)
+        ) -> WHATWG.HTML.CSS<Content> {
+            WHATWG.HTML.CSS<Content>(base: component)
         }
     }
 }
 
-extension HTML.CSS: Sendable where Base: Sendable {}
+extension WHATWG.HTML.CSS: Sendable where Base: Sendable {}
 
 @inlinable
-public func cssBuilder<Content: HTML.View>(
-    @HTML.Builder _ content: () -> Content
-) -> HTML.CSS<Content> {
-    HTML.CSS<Content>(base: content())
+public func cssBuilder<Content: WHATWG.HTML.View>(
+    @WHATWG.HTML.Builder _ content: () -> Content
+) -> WHATWG.HTML.CSS<Content> {
+    WHATWG.HTML.CSS<Content>(base: content())
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     package func styled<P: W3C_CSS_Shared.Property>(
         _ property: P?
-    ) -> HTML.CSS<HTML.Styled<Base, P>> {
-        HTML.CSS<HTML.Styled<Base, P>>(base: base.inlineStyle(property))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>> {
+        WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>>(base: base.inlineStyle(property))
     }
 
     /// A step that may have no value: with nil, nothing is declared. The per-property methods take
@@ -106,7 +106,7 @@ extension HTML.CSS {
     @discardableResult
     public func inlineStyle<P: W3C_CSS_Shared.Property>(
         _ property: P?
-    ) -> HTML.CSS<HTML.Styled<Base, P>> {
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>> {
         styled(property)
     }
 
@@ -116,9 +116,9 @@ extension HTML.CSS {
     public func inlineStyle(
         _ property: String,
         _ value: String?
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         if let value {
-            HTML.CSS<HTML.Styled<Base, StringProperty>>(
+            WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, StringProperty>>(
                 base: base.inlineStyle(StringProperty(property, value))
             )
         } else {
@@ -128,15 +128,15 @@ extension HTML.CSS {
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @inlinable
-    public var css: HTML.CSS<Self> {
-        HTML.CSS(base: self)
+    public var css: WHATWG.HTML.CSS<Self> {
+        WHATWG.HTML.CSS(base: self)
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     public var body: Base {

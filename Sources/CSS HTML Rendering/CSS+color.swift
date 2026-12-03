@@ -1,2 +1,2 @@
-import CSS_Standard
+import W3C_CSS
 import HTML_Rendering_Core

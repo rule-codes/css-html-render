@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.color(.named(.blue))
                 }
             }
@@ -19,7 +19,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.color(.hex(.init(0x333333)))
                 }
             }
@@ -30,7 +30,7 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.color(.rgb(100, 200, 50))
                 }
             }
@@ -41,8 +41,8 @@ extension `Snapshot Tests` {
             snapshot(
                 as: .html
             ) {
-                HTML.Document {
-                    div.css.color(CSS_Standard.Color.inherit)
+                WHATWG.HTML.Document {
+                    div.css.color(W3C_CSS_Color::Color.inherit)
                 }
             }
         }

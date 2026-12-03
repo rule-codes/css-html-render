@@ -20,7 +20,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
-        .package(url: "https://github.com/rule-codes/css-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
     ],
     targets: [
@@ -29,7 +28,7 @@ let package = Package(
             dependencies: [
                 .product(name: "HTML Rendering", package: "html-render"),
                 .product(name: "HTML Rendering Core", package: "html-render"),
-                .product(name: "CSS Standard", package: "css-standard"),
+                .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Shared", package: "w3c-css"),
             ]
         ),

@@ -11,17 +11,17 @@ extension `ForLoopBuilder Tests` {
 
         @Test
         func `for loop over array in body`() throws {
-            struct ForLoopBasic: HTML.View {
+            struct ForLoopBasic: WHATWG.HTML.View {
                 let items: [String]
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     for item in items {
-                        HTML.Text(item)
+                        WHATWG.HTML.Text(item)
                     }
                 }
             }
 
             let view = ForLoopBasic(items: ["a", "b", "c"])
-            let rendered = try String(HTML.Document { view })
+            let rendered = try String(WHATWG.HTML.Document { view })
             #expect(rendered.contains("a"))
             #expect(rendered.contains("b"))
             #expect(rendered.contains("c"))
@@ -29,19 +29,19 @@ extension `ForLoopBuilder Tests` {
 
         @Test
         func `for loop with siblings in tuple`() throws {
-            struct ForLoopWithSiblings: HTML.View {
+            struct ForLoopWithSiblings: WHATWG.HTML.View {
                 let items: [String]
-                var body: some HTML.View {
-                    HTML.Text("header")
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Text("header")
                     for item in items {
-                        tag("span") { HTML.Text(item) }
+                        tag("span") { WHATWG.HTML.Text(item) }
                     }
-                    HTML.Text("footer")
+                    WHATWG.HTML.Text("footer")
                 }
             }
 
             let view = ForLoopWithSiblings(items: ["x", "y"])
-            let rendered = try String(HTML.Document { view })
+            let rendered = try String(WHATWG.HTML.Document { view })
             #expect(rendered.contains("header"))
             #expect(rendered.contains("<span"))
             #expect(rendered.contains("footer"))
@@ -49,40 +49,40 @@ extension `ForLoopBuilder Tests` {
 
         @Test
         func `for loop inside container element`() throws {
-            struct ForLoopInContainer: HTML.View {
+            struct ForLoopInContainer: WHATWG.HTML.View {
                 let items: [String]
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     tag("div") {
                         for item in items {
-                            tag("li") { HTML.Text(item) }
+                            tag("li") { WHATWG.HTML.Text(item) }
                         }
                     }
                 }
             }
 
             let view = ForLoopInContainer(items: ["one", "two", "three"])
-            let rendered = try String(HTML.Document { view })
+            let rendered = try String(WHATWG.HTML.Document { view })
             #expect(rendered.contains("<div"))
             #expect(rendered.contains("<li"))
         }
 
         @Test
         func `for loop with conditional inside`() throws {
-            struct ForLoopWithConditional: HTML.View {
+            struct ForLoopWithConditional: WHATWG.HTML.View {
                 let items: [(String, Bool)]
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     for (text, bold) in items {
                         if bold {
-                            tag("strong") { HTML.Text(text) }
+                            tag("strong") { WHATWG.HTML.Text(text) }
                         } else {
-                            HTML.Text(text)
+                            WHATWG.HTML.Text(text)
                         }
                     }
                 }
             }
 
             let view = ForLoopWithConditional(items: [("yes", true), ("no", false)])
-            let rendered = try String(HTML.Document { view })
+            let rendered = try String(WHATWG.HTML.Document { view })
             #expect(rendered.contains("<strong"))
             #expect(rendered.contains("yes"))
             #expect(rendered.contains("no"))
@@ -93,25 +93,25 @@ extension `ForLoopBuilder Tests` {
             struct SubView {
                 let value: String?
 
-                @HTML.Builder
-                var content: some HTML.View {
+                @WHATWG.HTML.Builder
+                var content: some WHATWG.HTML.View {
                     if let value {
-                        HTML.Text(value)
+                        WHATWG.HTML.Text(value)
                     }
                 }
             }
 
-            struct ParentView: HTML.View {
+            struct ParentView: WHATWG.HTML.View {
                 let sub: SubView
-                var body: some HTML.View {
-                    HTML.Text("before")
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Text("before")
                     sub.content
-                    HTML.Text("after")
+                    WHATWG.HTML.Text("after")
                 }
             }
 
             let view = ParentView(sub: SubView(value: "middle"))
-            let rendered = try String(HTML.Document { view })
+            let rendered = try String(WHATWG.HTML.Document { view })
             #expect(rendered.contains("before"))
             #expect(rendered.contains("middle"))
             #expect(rendered.contains("after"))
@@ -119,45 +119,45 @@ extension `ForLoopBuilder Tests` {
 
         @Test
         func `for loop combined with opaque sub-property`() throws {
-            struct Combined: HTML.View {
+            struct Combined: WHATWG.HTML.View {
                 let items: [String]
                 let showTotal: Bool
 
-                @HTML.Builder
-                var totalRow: some HTML.View {
+                @WHATWG.HTML.Builder
+                var totalRow: some WHATWG.HTML.View {
                     if showTotal {
-                        tag("div") { HTML.Text("total: \(items.count)") }
+                        tag("div") { WHATWG.HTML.Text("total: \(items.count)") }
                     }
                 }
 
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     for item in items {
-                        tag("span") { HTML.Text(item) }
+                        tag("span") { WHATWG.HTML.Text(item) }
                     }
                     totalRow
                 }
             }
 
             let view = Combined(items: ["a", "b"], showTotal: true)
-            let rendered = try String(HTML.Document { view })
+            let rendered = try String(WHATWG.HTML.Document { view })
             #expect(rendered.contains("<span"))
             #expect(rendered.contains("total"))
         }
 
         @Test
         func `for loop with css styling`() throws {
-            struct StyledList: HTML.View {
+            struct StyledList: WHATWG.HTML.View {
                 let items: [String]
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     for item in items {
-                        tag("div") { HTML.Text(item) }
+                        tag("div") { WHATWG.HTML.Text(item) }
                             .css.backgroundColor(.color(.named(.red)))
                     }
                 }
             }
 
             let view = StyledList(items: ["styled1", "styled2"])
-            let rendered = try String(HTML.Document { view })
+            let rendered = try String(WHATWG.HTML.Document { view })
             #expect(rendered.contains("background-color"))
             #expect(rendered.contains("styled1"))
             #expect(rendered.contains("styled2"))

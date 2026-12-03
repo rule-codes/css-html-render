@@ -8,7 +8,7 @@ extension `Performance Tests` {
         func `single property - backgroundColor rendering 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.color(.rgb(255, 0, 0)))
                     }
@@ -20,7 +20,7 @@ extension `Performance Tests` {
         func `single property - display rendering 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.display(.flex)
                     }
@@ -32,7 +32,7 @@ extension `Performance Tests` {
         func `single property - width rendering 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.width(.px(100))
                     }
@@ -44,7 +44,7 @@ extension `Performance Tests` {
         func `multiple properties - 5 properties 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.color(.rgb(255, 0, 0)))
                             .width(.px(200))
@@ -60,7 +60,7 @@ extension `Performance Tests` {
         func `multiple properties - 10 properties 500 times`() throws {
             for _ in 0..<500 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.color(.rgb(255, 255, 255)))
                             .width(.px(400))
@@ -71,7 +71,7 @@ extension `Performance Tests` {
                             .paddingLeft(.px(20))
                             .marginTop(.px(10))
                             .marginBottom(.px(10))
-                            .color(CSS_Standard.Color.named(.black))
+                            .color(W3C_CSS_Color::Color.named(.black))
                     }
                 )
             }
@@ -81,7 +81,7 @@ extension `Performance Tests` {
         func `many elements - 50 styled divs 50 times`() throws {
             for _ in 0..<50 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             (0..<50).map { i in
                                 tag("div")
@@ -99,7 +99,7 @@ extension `Performance Tests` {
         func `flexbox layout - full flex container 500 times`() throws {
             for _ in 0..<500 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.display(.flex)
                             .flexDirection(.column)
@@ -115,12 +115,12 @@ extension `Performance Tests` {
         func `real-world - card component 500 times`() throws {
             for _ in 0..<500 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             tag("div")
                                 .attribute("class", "card-header")
                                 .css.backgroundColor(.color(.hex("007BFF")))
-                                .color(CSS_Standard.Color.named(.white))
+                                .color(W3C_CSS_Color::Color.named(.white))
                                 .padding(.px(16))
 
                             tag("div")
@@ -143,7 +143,7 @@ extension `Performance Tests` {
         func `baseline - unstyled elements 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             tag("div") { "Hello World" }
                         }

@@ -71,7 +71,7 @@ extension `Performance Tests` {
                             .paddingLeft(.px(20))
                             .marginTop(.px(10))
                             .marginBottom(.px(10))
-                            .color(W3C_CSS_Color::Color.named(.black))
+                            .color(W3C.CSS.Color.Property.named(.black))
                     }
                 )
             }
@@ -120,7 +120,7 @@ extension `Performance Tests` {
                             tag("div")
                                 .attribute("class", "card-header")
                                 .css.backgroundColor(.color(.hex("007BFF")))
-                                .color(W3C_CSS_Color::Color.named(.white))
+                                .color(W3C.CSS.Color.Property.named(.white))
                                 .padding(.px(16))
 
                             tag("div")

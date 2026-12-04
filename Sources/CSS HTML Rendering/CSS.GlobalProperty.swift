@@ -1,9 +1,9 @@
 public import W3C_CSS_Shared
 
-public struct GlobalProperty<PropertyType: W3C_CSS_Shared::Property>: W3C_CSS_Shared::Property {
-    public let global: Global
+public struct GlobalProperty<PropertyType: W3C.CSS.Property>: W3C.CSS.Property {
+    public let global: W3C.CSS.Global
 
-    public init(_ global: Global) {
+    public init(_ global: W3C.CSS.Global) {
         self.global = global
     }
 }
@@ -18,7 +18,7 @@ extension GlobalProperty {
         global.description
     }
 
-    public static func global(_ global: Global) -> Self {
+    public static func global(_ global: W3C.CSS.Global) -> Self {
         Self(global)
     }
 }

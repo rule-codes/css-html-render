@@ -42,7 +42,7 @@ extension `Snapshot Tests` {
                 as: .html
             ) {
                 WHATWG.HTML.Document {
-                    div.css.color(W3C_CSS_Color::Color.inherit)
+                    div.css.color(W3C.CSS.Color.Property.inherit)
                 }
             }
         }

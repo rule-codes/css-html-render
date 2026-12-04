@@ -94,7 +94,7 @@ public func cssBuilder<Content: WHATWG.HTML.View>(
 extension WHATWG.HTML.CSS {
 
     @inlinable
-    package func styled<P: W3C_CSS_Shared.Property>(
+    package func styled<P: W3C.CSS.Property>(
         _ property: P?
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>> {
         WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>>(base: base.inlineStyle(property))
@@ -104,7 +104,7 @@ extension WHATWG.HTML.CSS {
     /// the value itself, so this is the one place where a missing value is written on purpose.
     @inlinable
     @discardableResult
-    public func inlineStyle<P: W3C_CSS_Shared.Property>(
+    public func inlineStyle<P: W3C.CSS.Property>(
         _ property: P?
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>> {
         styled(property)

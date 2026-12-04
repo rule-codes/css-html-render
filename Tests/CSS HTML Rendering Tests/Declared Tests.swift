@@ -20,7 +20,7 @@ struct `Declared Tests` {
 
     @Test
     func `a custom property is set by a typed variable`() {
-        let side = W3C.CSS.Variable<W3C_CSS_Values.Length>("side")
+        let side = W3C.CSS.Variable<W3C.CSS.Length>("side")
         let chain = WHATWG.HTML.Empty().css.set(side, .px(52) + .environment(.safeAreaInsetLeft, or: .px(0)))
         #expect(chain.declared.map(\.declaration.description) == ["--side:calc(52px + env(safe-area-inset-left, 0px))"])
     }
@@ -43,8 +43,8 @@ struct `Declared Tests` {
 
     @Test
     func `a property takes a custom property in place of its value`() {
-        let ink = W3C.CSS.Variable<W3C_CSS_Values.Color>("ink")
-        let wash = W3C.CSS.Variable<W3C_CSS_Color.Opacity>("wash")
+        let ink = W3C.CSS.Variable<W3C.CSS.Color>("ink")
+        let wash = W3C.CSS.Variable<W3C.CSS.Opacity>("wash")
         let chain = WHATWG.HTML.Empty().css.color(.variable(ink)).background(.variable(ink)).opacity(.variable(wash, fallback: 1))
         #expect(chain.declared.map(\.declaration.description) == ["color:var(--ink)", "background:var(--ink)", "opacity:var(--wash, 1)"])
     }
@@ -58,9 +58,9 @@ struct `Declared Tests` {
     @Test
     func `a property under the WebKit prefix keeps its typed value`() {
         let chain = WHATWG.HTML.Empty().css
-            .webkit(BackdropFilter.blur(.px(8)))
-            .webkit(LineClamp.lines(2))
-            .webkit(BoxOrient.vertical)
+            .webkit(W3C.CSS.BackdropFilter.blur(.px(8)))
+            .webkit(W3C.CSS.LineClamp.lines(2))
+            .webkit(W3C.CSS.BoxOrient.vertical)
             .display(.webkitBox)
             .webkitFontSmoothing(.antialiased)
         #expect(

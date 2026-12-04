@@ -5,7 +5,7 @@ extension WHATWG.HTML.CSS {
 
     @inlinable
     public func media<Result: WHATWG.HTML.View>(
-        _ media: W3C_CSS_MediaQueries.Media?,
+        _ media: W3C.CSS.Media?,
         @WHATWG.HTML.Builder _ content: (WHATWG.HTML.CSS<Base>) -> Result
     ) -> WHATWG.HTML.CSS<Result> {
         let atRule = media.map { WHATWG.HTML.AtRule.Media($0) }
@@ -167,7 +167,7 @@ extension WHATWG.HTML.CSS where Base: WHATWG.HTML.View {
 
     @discardableResult
     @inlinable
-    public func dark<Content: WHATWG.HTML.View, P: W3C_CSS_Shared.Property>(
+    public func dark<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
 
@@ -176,7 +176,7 @@ extension WHATWG.HTML.CSS where Base: WHATWG.HTML.View {
 
     @discardableResult
     @inlinable
-    public func light<Content: WHATWG.HTML.View, P: W3C_CSS_Shared.Property>(
+    public func light<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
         self.light { _ in self.base.inlineStyle(property) }
@@ -184,7 +184,7 @@ extension WHATWG.HTML.CSS where Base: WHATWG.HTML.View {
 
     @discardableResult
     @inlinable
-    public func hover<Content: WHATWG.HTML.View, P: W3C_CSS_Shared.Property>(
+    public func hover<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
         self.hover { _ in self.base.inlineStyle(property) }
@@ -192,7 +192,7 @@ extension WHATWG.HTML.CSS where Base: WHATWG.HTML.View {
 
     @discardableResult
     @inlinable
-    public func focus<Content: WHATWG.HTML.View, P: W3C_CSS_Shared.Property>(
+    public func focus<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
         self.focus { _ in self.base.inlineStyle(property) }
@@ -200,7 +200,7 @@ extension WHATWG.HTML.CSS where Base: WHATWG.HTML.View {
 
     @discardableResult
     @inlinable
-    public func active<Content: WHATWG.HTML.View, P: W3C_CSS_Shared.Property>(
+    public func active<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
         self.active { _ in self.base.inlineStyle(property) }

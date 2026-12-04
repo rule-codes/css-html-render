@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 
-public struct StringProperty: W3C_CSS_Shared::Property {
+public struct StringProperty: W3C.CSS.Property {
     public let name: String
     public let value: String
 
@@ -15,7 +15,7 @@ extension StringProperty {
     public static var property: String { "" }
 
     @inlinable
-    public static func global(_ global: Global) -> StringProperty {
+    public static func global(_ global: W3C.CSS.Global) -> StringProperty {
         StringProperty("", global.description)
     }
 
@@ -25,7 +25,7 @@ extension StringProperty {
     }
 
     @inlinable
-    public var declaration: Declaration {
-        Declaration(name: .init(name), value: value)
+    public var declaration: W3C.CSS.Declaration {
+        W3C.CSS.Declaration(name: .init(name), value: value)
     }
 }

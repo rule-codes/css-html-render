@@ -1,5 +1,5 @@
-public import W3C_CSS
 public import HTML_Rendering_Core
+public import W3C_CSS
 
 extension WHATWG.HTML {
     public struct CSS<Base: WHATWG.HTML.View>: WHATWG.HTML.View {

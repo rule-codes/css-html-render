@@ -1,5 +1,5 @@
-public import W3C_CSS
 public import HTML_Rendering_Core
+public import W3C_CSS
 
 extension WHATWG.HTML.CSS {
     /// A property under WebKit's vendor prefix, with the value of the property it prefixes:

@@ -1,4 +1,4 @@
-import CSS_HTML_Rendering_Test_Support
+import CSS_HTML_Rendering
 
 @Suite(.serialized)
 struct `Performance Tests` {}

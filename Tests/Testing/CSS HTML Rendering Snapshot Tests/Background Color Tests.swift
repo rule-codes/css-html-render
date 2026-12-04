@@ -1,8 +1,8 @@
-import CSS_HTML_Rendering_Test_Support
+import CSS_HTML_Rendering
 
 extension `Snapshot Tests` {
     @Suite
-    struct `BackgroundColor Tests` {
+    struct `Background Color Tests` {
         @Test
         func `HTML element renders with background-color named color`() throws {
             snapshot(

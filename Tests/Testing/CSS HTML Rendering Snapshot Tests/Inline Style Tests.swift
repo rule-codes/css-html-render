@@ -1,8 +1,8 @@
-import CSS_HTML_Rendering_Test_Support
+import CSS_HTML_Rendering
 
 extension `Snapshot Tests` {
     @Suite
-    struct `InlineStyle Tests` {
+    struct `Inline Style Tests` {
         @Test
         func `HTML element renders with string-based inline style`() throws {
             snapshot(

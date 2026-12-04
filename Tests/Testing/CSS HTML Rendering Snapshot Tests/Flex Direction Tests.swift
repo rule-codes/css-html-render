@@ -1,8 +1,8 @@
-import CSS_HTML_Rendering_Test_Support
+import CSS_HTML_Rendering
 
 extension `Snapshot Tests` {
     @Suite
-    struct `FlexDirection Tests` {
+    struct `Flex Direction Tests` {
         @Test
         func `HTML element renders with flex-direction row`() throws {
             snapshot(

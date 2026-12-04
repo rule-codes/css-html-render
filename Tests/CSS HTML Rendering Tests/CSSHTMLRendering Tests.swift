@@ -1,4 +1,4 @@
-import CSS_HTML_Rendering_Test_Support
+import HTML_Rendering_Core_Test_Support
 import Testing
 
 @testable import CSS_HTML_Rendering

@@ -1,3 +1,3 @@
-import CSS_HTML_Rendering_Test_Support
+import CSS_HTML_Rendering
 
 @TaskLocal var div = tag("div")

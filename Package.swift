@@ -11,13 +11,7 @@ let package = Package(
         .watchOS(.v27),
         .visionOS(.v27),
     ],
-    products: [
-        .library(name: "CSS HTML Rendering", targets: ["CSS HTML Rendering"]),
-        .library(
-            name: "CSS HTML Rendering Test Support",
-            targets: ["CSS HTML Rendering Test Support"]
-        ),
-    ],
+    products: [.library(name: "CSS HTML Rendering", targets: ["CSS HTML Rendering"])],
     dependencies: [
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
@@ -32,21 +26,12 @@ let package = Package(
                 .product(name: "W3C CSS Shared", package: "w3c-css"),
             ]
         ),
-        .target(
-            name: "CSS HTML Rendering Test Support",
-            dependencies: [
-                .target(name: "CSS HTML Rendering"),
-                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "CSS HTML Rendering Tests",
             dependencies: [
                 .target(name: "CSS HTML Rendering"),
-                .target(name: "CSS HTML Rendering Test Support"),
-            ],
-            path: "Tests/CSS HTML Rendering Tests"
+                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]

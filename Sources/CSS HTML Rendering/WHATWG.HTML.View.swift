@@ -1,5 +1,4 @@
 public import HTML_Rendering_Core
-public import W3C_CSS
 
 extension WHATWG.HTML.View {
 
@@ -10,5 +9,13 @@ extension WHATWG.HTML.View {
     ) -> WHATWG.HTML.Styled<Self, GlobalProperty<PropertyType>> {
         let wrapper = GlobalProperty<PropertyType>(global)
         return self.inlineStyle(wrapper)
+    }
+}
+
+extension WHATWG.HTML.View {
+
+    @inlinable
+    public var css: WHATWG.HTML.CSS<Self> {
+        WHATWG.HTML.CSS(base: self)
     }
 }

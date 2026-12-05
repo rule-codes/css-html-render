@@ -1,4 +1,4 @@
-public import HTML_Rendering_Core
+public import HTML_Render
 
 /// The namespace of the result builder of a `.css` chain.
 public enum CSS {}

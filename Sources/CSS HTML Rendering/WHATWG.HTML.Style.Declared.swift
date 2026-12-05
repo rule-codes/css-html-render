@@ -1,4 +1,4 @@
-public import HTML_Rendering_Core
+public import HTML_Render
 
 extension WHATWG.HTML.Style {
     /// A declaration with the context a `.css` chain wrote it in: the at-rule, the selector before

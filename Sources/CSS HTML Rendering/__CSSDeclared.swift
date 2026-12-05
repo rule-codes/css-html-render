@@ -1,4 +1,4 @@
-public import HTML_Rendering_Core
+public import HTML_Render
 
 /// A `.css` chain that can say which declarations it holds, in the order they were written, each
 /// with the context it was written in.

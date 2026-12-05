@@ -1,4 +1,4 @@
-public import HTML_Rendering_Core
+public import HTML_Render
 
 extension WHATWG.HTML.View {
 
@@ -8,7 +8,7 @@ extension WHATWG.HTML.View {
         _ global: W3C.CSS.Global
     ) -> WHATWG.HTML.Styled<Self, GlobalProperty<PropertyType>> {
         let wrapper = GlobalProperty<PropertyType>(global)
-        return self.inlineStyle(wrapper)
+        return self.inline(style: wrapper)
     }
 }
 

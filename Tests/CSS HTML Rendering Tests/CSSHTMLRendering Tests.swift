@@ -1,4 +1,4 @@
-import HTML_Rendering_Core_Test_Support
+import HTML_Render_Test_Support
 import Testing
 
 @testable import CSS_HTML_Rendering
@@ -145,7 +145,7 @@ extension `Unit Tests` {
             let html = try String(
                 WHATWG.HTML.Document {
                     tag("div").css
-                        .inlineStyle("custom-property", "custom-value")
+                        .inlineStyle("custom-property", "custom-value" as String?)
                 }
             )
             #expect(html.contains("custom-property"))

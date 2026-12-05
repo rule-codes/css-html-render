@@ -1,4 +1,4 @@
-public import HTML_Rendering_Core
+public import HTML_Render
 public import W3C_CSS
 
 extension WHATWG.HTML {
@@ -20,7 +20,7 @@ extension WHATWG.HTML.CSS {
     package func styled<P: W3C.CSS.Property>(
         _ property: P?
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>> {
-        WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>>(base: base.inlineStyle(property))
+        WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>>(base: base.inline(style: property))
     }
 
     /// A step that may have no value: with nil, nothing is declared. The per-property methods take
@@ -42,7 +42,7 @@ extension WHATWG.HTML.CSS {
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         if let value {
             WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, StringProperty>>(
-                base: base.inlineStyle(StringProperty(property, value))
+                base: base.inline(style: StringProperty(property, value))
             )
         } else {
             base
@@ -277,7 +277,7 @@ extension WHATWG.HTML.CSS {
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
 
-        self.dark { _ in self.base.inlineStyle(property) }
+        self.dark { _ in self.base.inline(style: property) }
     }
 
     @discardableResult
@@ -285,7 +285,7 @@ extension WHATWG.HTML.CSS {
     public func light<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
-        self.light { _ in self.base.inlineStyle(property) }
+        self.light { _ in self.base.inline(style: property) }
     }
 
     @discardableResult
@@ -293,7 +293,7 @@ extension WHATWG.HTML.CSS {
     public func hover<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
-        self.hover { _ in self.base.inlineStyle(property) }
+        self.hover { _ in self.base.inline(style: property) }
     }
 
     @discardableResult
@@ -301,7 +301,7 @@ extension WHATWG.HTML.CSS {
     public func focus<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
-        self.focus { _ in self.base.inlineStyle(property) }
+        self.focus { _ in self.base.inline(style: property) }
     }
 
     @discardableResult
@@ -309,7 +309,7 @@ extension WHATWG.HTML.CSS {
     public func active<Content: WHATWG.HTML.View, P: W3C.CSS.Property>(
         _ property: P
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> where Base == WHATWG.HTML.Styled<Content, P> {
-        self.active { _ in self.base.inlineStyle(property) }
+        self.active { _ in self.base.inline(style: property) }
     }
 }
 

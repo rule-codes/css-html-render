@@ -20,8 +20,7 @@ let package = Package(
         .target(
             name: "CSS HTML Rendering",
             dependencies: [
-                .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Shared", package: "w3c-css"),
             ]
@@ -30,7 +29,7 @@ let package = Package(
             name: "CSS HTML Rendering Tests",
             dependencies: [
                 .target(name: "CSS HTML Rendering"),
-                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
+                .product(name: "HTML Render Test Support", package: "html-render"),
             ]
         ),
     ],

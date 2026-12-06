@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 public struct RawProperty<PropertyType: W3C.CSS.Property>: W3C.CSS.Property {
     public let value: String

@@ -1,6 +1,6 @@
 # css-html-render
 
-Use this package when you style HTML views from Swift and want each CSS property to take only the values its W3C module allows. Call `.css` on any `HTML.View` to get an `HTML.CSS<Base>`, then chain property methods on it. For stacks, spacers and grids use swift-css-html-layout-render. For themes and light and dark color pairs use swift-css. For the whole HTML stack in one import use swift-html.
+Use this package when you style HTML views from Swift and want each CSS property to take only the values its W3C module allows. Call `.css` on any `HTML.View` to get an `HTML.CSS<Base>`, then chain property methods on it. For stacks, spacers and grids use css-html-layout-render. For themes and light and dark color pairs use css. For the whole HTML stack in one import use html.
 
 ## Laws
 

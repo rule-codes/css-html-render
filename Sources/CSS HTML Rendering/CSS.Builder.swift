@@ -3,7 +3,7 @@ public import HTML_Render
 extension CSS {
 
     @resultBuilder
-    public enum Builder {
+    @frozen public enum Builder {
 
         @inlinable
         public static func buildExpression<T>(_ expression: T) -> T {

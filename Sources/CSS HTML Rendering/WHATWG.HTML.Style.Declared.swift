@@ -1,10 +1,7 @@
 public import HTML_Render
 
 extension WHATWG.HTML.Style {
-    /// A declaration with the context a `.css` chain wrote it in: the at-rule, the selector before
-    /// the element and the pseudo-classes of the modifiers around it, such as `.hover { }` or
-    /// `.media(.print) { }`. A declaration written outside any modifier has none of them.
-    public struct Declared: Sendable, Hashable {
+    @frozen public struct Declared: Sendable, Hashable {
         public let declaration: W3C.CSS.Declaration
         public let atRule: WHATWG.HTML.AtRule?
         public let selector: WHATWG.HTML.Selector?
@@ -26,6 +23,5 @@ extension WHATWG.HTML.Style {
 
 extension WHATWG.HTML.Style.Declared {
 
-    /// Whether the declaration was written outside every modifier.
     public var isContextFree: Bool { atRule == nil && selector == nil && pseudo == nil }
 }

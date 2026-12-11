@@ -1,10 +1,5 @@
 public import HTML_Render
 
-/// A `.css` chain that can say which declarations it holds, in the order they were written, each
-/// with the context it was written in.
-///
-/// A chain on `HTML.Empty` conforms, so the properties a view styles itself with are also
-/// the vocabulary of a stylesheet rule.
 public protocol __CSSDeclared {
     var declared: [WHATWG.HTML.Style.Declared] { get }
 }

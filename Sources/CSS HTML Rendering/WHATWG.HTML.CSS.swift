@@ -33,7 +33,7 @@ public import W3C_CSS_Visual
 public import W3C_CSS_Writing_Modes
 
 extension WHATWG.HTML {
-    public struct CSS<Base: WHATWG.HTML.View>: WHATWG.HTML.View {
+    @frozen public struct CSS<Base: WHATWG.HTML.View>: WHATWG.HTML.View {
         public let base: Base
 
         @inlinable
@@ -54,8 +54,6 @@ extension WHATWG.HTML.CSS {
         WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, P>>(base: base.inline(style: property))
     }
 
-    /// A step that may have no value: with nil, nothing is declared. The per-property methods take
-    /// the value itself, so this is the one place where a missing value is written on purpose.
     @inlinable
     @discardableResult
     public func inlineStyle<P: W3C.CSS.Property>(
@@ -72,8 +70,8 @@ extension WHATWG.HTML.CSS {
         _ value: String?
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         if let value {
-            WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, StringProperty>>(
-                base: base.inline(style: StringProperty(property, value))
+            WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, WHATWG.HTML.Style.Named>>(
+                base: base.inline(style: WHATWG.HTML.Style.Named(property, value))
             )
         } else {
             base
@@ -91,7 +89,6 @@ extension WHATWG.HTML.CSS {
 }
 
 extension WHATWG.HTML.CSS {
-    /// The `all` shorthand: every property back to a CSS-wide keyword.
     @discardableResult
     public func all(
         _ all: W3C.CSS.All
@@ -101,7 +98,6 @@ extension WHATWG.HTML.CSS {
 }
 
 extension WHATWG.HTML.CSS {
-    /// Marks the declaration written last as `!important`.
     public func important<Content, P: W3C.CSS.Property>() -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Content, W3C.CSS.Important<P>>>
     where Base == WHATWG.HTML.Styled<Content, P> {
         WHATWG.HTML.CSS<Content>(base: base.content.value).styled(base.property?.important)
@@ -109,7 +105,6 @@ extension WHATWG.HTML.CSS {
 }
 
 extension WHATWG.HTML.CSS {
-    /// Sets a custom property, typed by the value it holds.
     @discardableResult
     public func set<Value: CustomStringConvertible>(
         _ variable: W3C.CSS.Variable<Value>,
@@ -120,8 +115,6 @@ extension WHATWG.HTML.CSS {
 }
 
 extension WHATWG.HTML.CSS {
-    /// A property under WebKit's vendor prefix, with the value of the property it prefixes:
-    /// `.webkit(BackdropFilter.blur(.px(8)))` declares `-webkit-backdrop-filter:blur(8px)`.
     @discardableResult
     public func webkit<Prefixed: W3C.CSS.Property>(
         _ value: Prefixed
@@ -129,7 +122,6 @@ extension WHATWG.HTML.CSS {
         styled(W3C.CSS.Webkit(value))
     }
 
-    /// How WebKit smooths the edges of text.
     @discardableResult
     public func webkitFontSmoothing(
         _ value: W3C.CSS.WebkitFontSmoothing

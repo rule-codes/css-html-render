@@ -1,7 +1,6 @@
 public import HTML_Render
 
-/// The namespace of the result builder of a `.css` chain.
-public enum CSS {}
+@frozen public enum CSS {}
 
 @inlinable
 public func cssBuilder<Content: WHATWG.HTML.View>(

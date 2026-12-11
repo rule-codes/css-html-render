@@ -233,20 +233,20 @@ extension `CSSHTMLRendering Tests` {
         }
 
         @Test
-        func `StringProperty description returns value`() {
-            let prop = StringProperty("font-size", "16px")
+        func `WHATWG.HTML.Style.Named description returns value`() {
+            let prop = WHATWG.HTML.Style.Named("font-size", "16px")
             #expect(prop.description == "16px")
         }
 
         @Test
-        func `StringProperty declaration includes name and value`() {
-            let prop = StringProperty("font-size", "16px")
+        func `WHATWG.HTML.Style.Named declaration includes name and value`() {
+            let prop = WHATWG.HTML.Style.Named("font-size", "16px")
             #expect(prop.declaration.description == "font-size:16px")
         }
 
         @Test
-        func `global StringProperty creates correct value`() {
-            let prop = StringProperty.global(.inherit)
+        func `global WHATWG.HTML.Style.Named creates correct value`() {
+            let prop = WHATWG.HTML.Style.Named.global(.inherit)
             #expect(prop.description == "inherit")
         }
     }

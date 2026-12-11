@@ -6,8 +6,8 @@ extension WHATWG.HTML.View {
     public func inlineStyle<PropertyType: W3C.CSS.Property>(
         _: PropertyType.Type,
         _ global: W3C.CSS.Global
-    ) -> WHATWG.HTML.Styled<Self, GlobalProperty<PropertyType>> {
-        let wrapper = GlobalProperty<PropertyType>(global)
+    ) -> WHATWG.HTML.Styled<Self, WHATWG.HTML.Style.Global<PropertyType>> {
+        let wrapper = WHATWG.HTML.Style.Global<PropertyType>(global)
         return self.inline(style: wrapper)
     }
 }
